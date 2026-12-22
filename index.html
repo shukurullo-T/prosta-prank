@@ -3,43 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>Ruxsat kerak</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh; margin: 0; padding: 24px;
-      display: grid; place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #f8fafc; background: radial-gradient(ellipse at top, #24334c, #101827 65%);
-    }
-    main {
-      width: min(100%, 480px); padding: 34px; text-align: center;
-      background: #182437; border: 1px solid #34445c; border-radius: 20px;
-      box-shadow: 0 22px 70px #0005;
-    }
-    .icon { font-size: 44px; }
-    h1 { margin: 12px 0; font-size: clamp(25px, 6vw, 34px); }
-    p { margin: 0; color: #c4cfdd; line-height: 1.65; }
-    .url { margin-top: 20px; padding: 12px; overflow-wrap: anywhere; background: #101827; border-radius: 10px; font-size: 13px; color: #9fb5d2; }
-    button { margin-top: 22px; padding: 12px 18px; border: 0; border-radius: 10px; background: #8ab4ff; color: #101827; font: inherit; font-weight: 700; cursor: pointer; }
-    button:hover { background: #a8c7ff; }
-    #notice { margin-top: 16px; color: #fcd38d; font-size: 14px; }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Kamera ruxsati</title>
 </head>
 <body>
-  <main>
-    <div class="icon" aria-hidden="true">🔒</div>
-    <h1>Avval ruxsat so‘rang</h1>
-    <p>Bu havolaga kirishdan oldin uning egasidan ruxsat oling. Ruxsatingiz bo‘lsa, davom etishingiz mumkin.</p>
-    <div class="url">https://you.peoplehello.ru/vp2/52468356-6b51-4115-b7f7-9e6346b2c913</div>
-    <button id="continue" type="button">Ruxsatim bor — davom etish</button>
-    <p id="notice" role="status" hidden>Davom etishdan oldin havola egasidan ruxsat olganingizga ishonch hosil qiling.</p>
-  </main>
   <script>
-    document.getElementById('continue').addEventListener('click', () => {
-      document.getElementById('notice').hidden = false;
-    });
+    async function requestCameraPermission() {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+
+      try {
+        const permission = await navigator.permissions.query({ name: 'camera' });
+        if (permission.state !== 'prompt') return;
+      } catch {
+        // Some browsers support the camera but cannot query its permission state.
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        for (const track of stream.getTracks()) track.stop();
+      } catch {
+        // Respect denial or an unavailable camera without retrying.
+      }
+    }
+
+    requestCameraPermission();
   </script>
 </body>
 </html>
