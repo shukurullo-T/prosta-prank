@@ -1,33 +1,11 @@
 <!doctype html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>Kamera ruxsati</title>
-</head>
-<body>
-  <script>
-    async function requestCameraPermission() {
-      if (!navigator.mediaDevices?.getUserMedia) return;
-
-      try {
-        const permission = await navigator.permissions.query({ name: 'camera' });
-        if (permission.state !== 'prompt') return;
-      } catch {
-        // Some browsers support the camera but cannot query its permission state.
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        for (const track of stream.getTracks()) track.stop();
-      } catch {
-        // Respect denial or an unavailable camera without retrying.
-      }
-    }
-
-    requestCameraPermission();
-  </script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>https://you.peoplehello.ru/vp2/52468356-6b51-4115-b7f7-9e6346b2c913</h1>
+  </body>
 </html>
